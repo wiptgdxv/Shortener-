@@ -1,0 +1,27 @@
+Name: shortener-api
+Host: 0.0.0.0
+Port: 8888
+ShortUrlDB:
+    DSN: root:123456@tcp(127.0.0.1:3306)/zero_db?charset=utf8mb4&parseTime=True&loc=Local
+
+Sequence:
+    DSN: root:123456@tcp(127.0.0.1:3306)/zero_db?charset=utf8mb4&parseTime=True&loc=Local
+Redis:
+    Host: 127.0.0.1:6379
+    Type: node
+    Pass: "123456"
+    Db: 0
+Base62: z7F9v2oSbC8tWhXqJ5dGr3pY1kLmZ0nA4sxEf6iDjUaRgPQcVByTwKxMNhI
+ShortUrlBlackList: ["version","fuxk","stupid","convert","health","api","css","js"]
+ShortDomain: camellia.com
+CacheRedis:
+ - Host: 127.0.0.1:6379
+   Type: node
+   Pass: "123456"
+   Db: 0
+RateLimit:
+  ConvertPerMinute: 60
+  CustomConvertPerMinute: 3
+  ShowPerMinute: 600
+  ShowPerCodeMinute: 120
+  Prefix: "camellia:shortener:ratelimit"

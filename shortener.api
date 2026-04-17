@@ -1,0 +1,41 @@
+/*
+短链接项目
+author: camellia
+*/
+type (
+	ConvertRequest {
+		LongUrl       string `json:"longUrl" validate:"required,url"`
+		ExpireSeconds int64  `json:"expireSeconds,optional"`
+	}
+	ConvertResponse {
+		ShortUrl string `json:"shortUrl"`
+		ExpireAt string `json:"expireAt,optional"`
+	}
+	CustomConvertRequest {
+		LongUrl       string `json:"longUrl" validate:"required,url"`
+		CustomCode    string `json:"customCode" validate:"required,min=2,max=11,alphanum"`
+		ExpireSeconds int64  `json:"expireSeconds,optional"`
+	}
+	CustomConvertResponse {
+		ShortUrl string `json:"shortUrl"`
+		ExpireAt string `json:"expireAt,optional"`
+	}
+	ShowRequest {
+		ShortUrl string `path:"shortUrl" validate:"required"`
+	}
+	ShowResponse {
+		LongUrl string `json:"longUrl"`
+	}
+)
+
+service shortener-api {
+	@handler ConvertHandler
+	post /convert (ConvertRequest) returns (ConvertResponse)
+
+	@handler CustomConvertHandler
+	post /convert/custom (CustomConvertRequest) returns (CustomConvertResponse)
+
+	@handler ShowHandler
+	get /:shortUrl (ShowRequest) returns (ShowResponse)
+}
+
